@@ -1,0 +1,53 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-WorkerService2-4df2403c-9c50-4ea1-9d51-795ede59c1f6</UserSecretsId>
+
+
+    <Major>1</Major>
+    <Minor>1</Minor>
+    <Patch>$([System.DateTime]::UtcNow.Subtract($([System.DateTime]::Parse('2000-01-01'))).Days)</Patch>
+    <MinutesToday>$([System.Math]::Floor($([System.DateTime]::UtcNow.TimeOfDay.TotalMinutes)))</MinutesToday>
+    <Revision>$(MinutesToday)</Revision>
+    <VersionSuffix>$(Revision)</VersionSuffix>
+    <VersionPrefix>$(Major).$(Minor).$(Patch)</VersionPrefix>
+    <PackageVersion>$(VersionPrefix)-$(VersionSuffix)</PackageVersion>
+    <AssemblyVersion>$(Major).$(Minor).$(Patch).$(Revision)</AssemblyVersion>
+    <FileVersion>$(AssemblyVersion)</FileVersion>
+    <InformationalVersion>$(VersionPrefix)-$(VersionSuffix)</InformationalVersion>
+
+    <Copyright>Copyright © $([System.DateTime]::Now.ToString("yyyy")) e-Excellence Inc.</Copyright>
+    <Product>TaskEngine</Product>
+    <Description>UOF TaskEngine</Description>
+    <AssemblyTitle>UOF TaskEngine</AssemblyTitle>
+    <Authors>e-Excellence Inc.</Authors>
+    <Company>e-Excellence Inc.</Company>    
+    
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Logs\**" />
+    <Content Remove="Logs\**" />
+    <EmbeddedResource Remove="Logs\**" />
+    <None Remove="Logs\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Cronos" Version="0.11.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.7" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="9.0.7" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="System.Text.Json" Version="9.0.7" />
+  </ItemGroup>
+</Project>

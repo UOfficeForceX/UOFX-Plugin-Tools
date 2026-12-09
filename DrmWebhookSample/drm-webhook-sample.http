@@ -1,0 +1,30 @@
+@drm_webhook_sample_HostAddress = http://localhost:5213
+
+POST {{drm_webhook_sample_HostAddress}}/api/drm/webhook
+Content-Type: application/json
+Accept: application/json
+
+{
+	"id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+	"type": "drm.files.changed",
+	"timestamp": "2026-03-24T15:00:00+08:00",
+	"version": "1.0",
+	"source": {
+		"corpId": "550e8400-e29b-41d4-a716-446655440000",
+		"channelType": "system",
+		"channelId": "4b1d8c59-e84d-4b85-93c9-2d95f2780b62"
+	},
+	"data": {
+		"corpId": "550e8400-e29b-41d4-a716-446655440000",
+		"correlationId": "4fe60935bbc5bfffa1a104ecb7040d05",
+		"files": [
+			{
+				"id": "aeda8fb5-8883-ecef-8b9f-abce24e16a75",
+				"originalFilePath": "_temp/protection/original/demo/input.pdf",
+				"decryptedFilePath": "_temp/protection/decrypted/demo/output.pdf"
+			}
+		]
+	}
+}
+
+###
